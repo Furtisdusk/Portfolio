@@ -1,0 +1,220 @@
+:root {
+  --cream: #f7f4e9;
+  --green: #476b4a;
+  --dark-green: #294b35;
+  --pink: #dc8d91;
+  --yellow: #f2d478;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding-bottom: 185px;
+  /* ruimte voor de vaste navigatie op mobiel */
+  color: #26382c;
+  background: var(--cream);
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.page-content {
+  min-height: 100svh;
+  padding: 12vh 7vw;
+}
+
+.page-content:nth-child(even) {
+  background: #e9efdf;
+}
+
+h1,
+h2 {
+  color: var(--dark-green);
+}
+
+h1 {
+  max-width: 700px;
+  margin: 0;
+  font-size: clamp(3rem, 12vw, 6rem);
+  line-height: 1;
+}
+
+h2 {
+  font-size: clamp(2rem, 8vw, 4rem);
+}
+
+p {
+  max-width: 650px;
+  font-size: 1.15rem;
+  line-height: 1.7;
+}
+
+.eyebrow {
+  color: var(--green);
+  font-family: Arial, sans-serif;
+  font-size: 0.8rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+/* Mobile-first: vaste navigatiebalk onderaan het scherm */
+.flower-nav {
+  position: fixed;
+  z-index: 10;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 190px;
+  overflow: hidden;
+  background: linear-gradient(transparent, var(--cream) 30%);
+}
+
+.flower {
+  position: absolute;
+  right: 50%;
+  bottom: -70px;
+  width: 130px;
+  height: 230px;
+  overflow: visible;
+  transform: translateX(50%);
+}
+
+.stem {
+  fill: none;
+  stroke: var(--green);
+  stroke-width: 7;
+  stroke-linecap: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  transition: stroke-dashoffset 0.15s linear;
+}
+
+.blossom {
+  fill: var(--pink);
+  opacity: 0;
+  transform: scale(0.2);
+  transform-origin: 80px 65px;
+  transition: opacity 0.5s ease, transform 0.6s cubic-bezier(.2, 1.5, .5, 1);
+}
+
+.blossom circle {
+  fill: var(--yellow);
+}
+
+/* De volledige link vormt het blad en is klikbaar */
+.leaf {
+  position: absolute;
+  z-index: 2;
+  display: flex;
+  width: 112px;
+  height: 52px;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem;
+  border-radius: 0 80% 0 80%;
+  color: white;
+  background: var(--green);
+  font-family: Arial, sans-serif;
+  font-size: 0.75rem;
+  line-height: 1.1;
+  text-align: center;
+  text-decoration: none;
+  box-shadow: 0 3px 8px rgb(0 0 0 / 15%);
+
+  /* Ieder blad begint klein en groeit via JavaScript */
+  opacity: 0;
+  transform: rotate(var(--leaf-rotation, 0deg)) scale(var(--leaf-scale, 0));
+  transform-origin: center;
+  transition:
+    opacity 0.3s ease,
+    transform 0.45s cubic-bezier(.2, 1.5, .5, 1),
+    background 0.2s;
+}
+
+.leaf span {
+  pointer-events: none;
+}
+
+.leaf:hover,
+.leaf:focus-visible {
+  color: white;
+  background: var(--dark-green);
+  outline: 2px solid white;
+  outline-offset: 2px;
+}
+
+/* Mobiel: bladeren groeien links en rechts vanuit de steel in het midden */
+.leaf-home {
+  bottom: 18px;
+  left: calc(50% - 105px);
+}
+
+.leaf-about {
+  bottom: 58px;
+  left: calc(50% - 108px);
+}
+
+.leaf-skills {
+  bottom: 98px;
+  left: calc(50% - 108px);
+}
+
+.leaf-work {
+  right: calc(50% - 108px);
+  bottom: 58px;
+}
+
+.leaf-contact {
+  right: calc(50% - 108px);
+  bottom: 98px;
+}
+
+/* Grotere schermen: bloem en bladeren samen rechts onderin */
+@media (min-width: 700px) {
+  .flower-nav {
+    right: 1rem;
+    bottom: 0;
+    left: auto;
+    width: 250px;
+    height: 300px;
+    background: none;
+  }
+
+  .flower {
+    right: 50%;
+    bottom: -1px;
+    width: 180px;
+    height: 280px;
+    transform: translateX(50%);
+  }
+
+  .leaf-home {
+    bottom: 10px;
+    left: 14px;
+  }
+
+  .leaf-about {
+    bottom: 62px;
+    left: 16px;
+  }
+
+  .leaf-skills {
+    bottom: 114px;
+    left: 16px;
+  }
+
+  .leaf-work {
+    right: 16px;
+    bottom: 62px;
+  }
+
+  .leaf-contact {
+    right: 16px;
+    bottom: 114px;
+  }
+}
